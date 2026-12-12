@@ -4,17 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sazidur Rahman | The Studio</title>
-    
+    <meta name="description" content="The creative core of Sazidur Rahman: animation, cinema, games, sequential art, and interactive concepts, including Timerr, a focus-first study platform in development.">
+    <meta name="theme-color" content="#e8e8e3">
+    <meta property="og:title" content="Sazidur Rahman | The Studio">
+    <meta property="og:description" content="Animation, cinema, games, and sequential art. Where narratives take form and worlds are built.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a1a1a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23e8e8e3' text-anchor='middle'%3ESR%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.cdnfonts.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
 
     <!-- CDNFonts: Cabinet Grotesk & Satoshi, Google Fonts: Hind Siliguri for Bangla -->
     <link href="https://fonts.cdnfonts.com/css/cabinet-grotesk" rel="stylesheet">
     <link href="https://fonts.cdnfonts.com/css/satoshi" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
@@ -51,9 +58,36 @@
             color: #e8e8e3;
         }
 
+        /* Subtle editorial scrollbar */
+        html { scrollbar-width: thin; scrollbar-color: rgba(26,26,26,0.35) #e8e8e3; }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #e8e8e3; }
+        ::-webkit-scrollbar-thumb { background: rgba(26,26,26,0.25); border-radius: 8px; border: 2px solid #e8e8e3; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(26,26,26,0.45); }
+
+        /* Cleaner taps + keyboard focus */
+        a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        :focus-visible { outline: 2px solid #1a1a1a; outline-offset: 3px; }
+        #mobile-menu :focus-visible { outline-color: #e8e8e3; }
+
+        /* Lenis recommended styles (fixes scroll-lock + native scroll conflicts) */
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        html.menu-open, html.menu-open body { overflow: hidden; }
+        #mobile-menu [data-lenis-prevent] { overscroll-behavior: contain; }
+
+        /* Dynamic viewport units (mobile toolbar-safe), with vh fallback */
+        #mobile-menu { height: 100vh; height: 100dvh; }
+        @media (max-width: 767px) {
+            #hero { min-height: 75vh; }
+            @supports (min-height: 75svh) { #hero { min-height: 75svh; } }
+        }
+
         .noise-texture {
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
+            inset: 0;
             pointer-events: none;
             z-index: 50;
             opacity: 0.03;
@@ -63,7 +97,7 @@
         .clip-text { clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); }
         .line-mask { overflow: hidden; display: block; }
 
-        .hover-underline { position: relative; cursor: pointer; }
+        .hover-underline { position: relative; cursor: pointer; text-decoration: none; display: inline-block; }
         .hover-underline::after {
             content: ''; position: absolute; width: 100%; height: 1px;
             bottom: -2px; left: 0; background-color: currentColor;
@@ -73,99 +107,206 @@
         .hover-underline:hover::after {
             transform: scaleX(1); transform-origin: bottom left;
         }
-        
+
         .editorial-border {
             border-top: 1px solid rgba(26, 26, 26, 0.15);
         }
+
+        /* Nav: compact frosted bar once you scroll */
+        #site-nav {
+            border-bottom: 1px solid transparent;
+            transition: padding 0.45s cubic-bezier(0.86, 0, 0.07, 1),
+                        background-color 0.35s ease, border-color 0.35s ease;
+        }
+        #site-nav.nav-scrolled {
+            padding-top: 0.9rem;
+            padding-bottom: 0.9rem;
+            background-color: rgba(232, 232, 227, 0.82);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border-bottom-color: rgba(26, 26, 26, 0.08);
+        }
+
+        /* Sliding underline for desktop links */
+        #nav-indicator {
+            transition: transform 0.45s cubic-bezier(0.86, 0, 0.07, 1),
+                        width 0.45s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
+    <noscript><style>.gs-title { transform: none !important; }</style></noscript>
 </head>
 <body>
     <div class="noise-texture"></div>
 
-    <nav class="fixed top-0 w-full p-6 md:p-10 flex justify-between items-center z-40 mix-blend-multiply">
-        <a href="index.html" class="font-display font-bold text-xl tracking-wide uppercase cursor-pointer">SR</a>
-        
-        <div class="hidden md:flex gap-10 text-sm font-medium tracking-wide">
-            <a href="studio.html" class="hover-underline border-b border-ink">The Studio</a>
-            <a href="ventures.html" class="hover-underline">Ventures</a>
-            <a href="technology.html" class="hover-underline">Technology</a>
-            <a href="manifesto.html" class="hover-underline">Manifesto</a>
+    <nav id="site-nav" class="fixed top-0 w-full p-6 md:p-10 flex justify-between items-center z-40">
+        <a href="index.html" class="font-display font-bold text-xl tracking-wide uppercase transition-all duration-300 hover:tracking-widest">SR</a>
+
+        <div id="nav-links" class="relative hidden md:flex items-center gap-10 text-sm font-medium tracking-wide">
+            <a href="studio.html" data-active aria-current="page" class="nav-link text-ink">The Studio</a>
+            <a href="ventures.html" class="nav-link text-ink/60 hover:text-ink transition-colors">Ventures</a>
+            <a href="technology.html" class="nav-link text-ink/60 hover:text-ink transition-colors">Technology</a>
+            <a href="manifesto.html" class="nav-link text-ink/60 hover:text-ink transition-colors">Manifesto</a>
+            <span id="nav-indicator" class="absolute left-0 -bottom-1.5 h-[1.5px] bg-ink pointer-events-none" style="width:0"></span>
         </div>
-        
-        <!-- Added id for JS trigger -->
-        <button id="open-menu" class="md:hidden text-sm uppercase font-bold tracking-widest cursor-pointer p-2 -mr-2">Menu</button>
+
+        <button id="open-menu" class="md:hidden w-11 h-11 -mr-2 flex flex-col items-center justify-center gap-1.5 group cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="block w-6 h-[2px] bg-ink transition-transform duration-300 group-hover:-translate-y-[1px]"></span>
+            <span class="block w-6 h-[2px] bg-ink transition-transform duration-300 group-hover:translate-y-[1px]"></span>
+            <span class="sr-only">Menu</span>
+        </button>
     </nav>
 
     <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 bg-ink z-[100] flex flex-col justify-between px-8 pt-24 pb-12 translate-y-[-100%] transition-transform duration-500 ease-[cubic-bezier(0.86,0,0.07,1)] md:hidden">
-        <button id="close-menu" class="absolute top-6 right-6 text-sm uppercase font-bold tracking-widest text-background p-2">Close</button>
-        
-        <div class="flex flex-col gap-6 text-4xl font-display uppercase font-bold tracking-tighter">
-            <a href="index.html" class="mobile-link block border-b border-background/10 pb-4 text-background/50 hover:text-background transition-colors">Home</a>
-            <a href="studio.html" class="mobile-link block border-b border-background/10 pb-4 text-background">The Studio</a>
-            <a href="ventures.html" class="mobile-link block border-b border-background/10 pb-4 text-background/50 hover:text-background transition-colors">Ventures</a>
-            <a href="technology.html" class="mobile-link block border-b border-background/10 pb-4 text-background/50 hover:text-background transition-colors">Technology</a>
-            <a href="manifesto.html" class="mobile-link block border-b border-background/10 pb-4 text-background/50 hover:text-background transition-colors">Manifesto</a>
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-ink text-background flex flex-col md:hidden" style="visibility:hidden" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
+
+        <div class="flex justify-between items-center px-8 pt-6 shrink-0">
+            <span class="font-display font-bold text-xl tracking-wide uppercase text-background">SR</span>
+            <button id="close-menu" class="w-11 h-11 -mr-2 grid place-items-center text-background group cursor-pointer" aria-label="Close menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="transition-transform duration-300 group-hover:rotate-90"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            </button>
         </div>
 
-        <div class="text-xs uppercase tracking-widest font-bold text-background/50">
-            <span>© 2026 Sazidur Rahman</span>
+        <nav class="flex-1 min-h-0 overflow-y-auto px-8 flex flex-col" data-lenis-prevent aria-label="Mobile">
+            <div class="my-auto py-6 flex flex-col">
+                <a href="index.html" class="mobile-link group flex items-baseline gap-4 border-b border-background/10 py-4 text-background/50 hover:text-background transition-colors">
+                    <span class="text-[10px] font-bold tracking-widest text-background/30">01</span>
+                    <span class="font-display text-4xl font-bold uppercase tracking-tighter leading-none transition-transform duration-300 group-active:translate-x-1">Home</span>
+                </a>
+                <a href="studio.html" data-active aria-current="page" class="mobile-link group flex items-baseline gap-4 border-b border-background/10 py-4 text-background">
+                    <span class="text-[10px] font-bold tracking-widest text-background/50">02</span>
+                    <span class="font-display text-4xl font-bold uppercase tracking-tighter leading-none">The Studio</span>
+                    <span class="ml-auto self-center w-1.5 h-1.5 rounded-full bg-background" aria-hidden="true"></span>
+                    <span class="sr-only">(current page)</span>
+                </a>
+                <a href="ventures.html" class="mobile-link group flex items-baseline gap-4 border-b border-background/10 py-4 text-background/50 hover:text-background transition-colors">
+                    <span class="text-[10px] font-bold tracking-widest text-background/30">03</span>
+                    <span class="font-display text-4xl font-bold uppercase tracking-tighter leading-none transition-transform duration-300 group-active:translate-x-1">Ventures</span>
+                </a>
+                <a href="technology.html" class="mobile-link group flex items-baseline gap-4 border-b border-background/10 py-4 text-background/50 hover:text-background transition-colors">
+                    <span class="text-[10px] font-bold tracking-widest text-background/30">04</span>
+                    <span class="font-display text-4xl font-bold uppercase tracking-tighter leading-none transition-transform duration-300 group-active:translate-x-1">Technology</span>
+                </a>
+                <a href="manifesto.html" class="mobile-link group flex items-baseline gap-4 border-b border-background/10 py-4 text-background/50 hover:text-background transition-colors">
+                    <span class="text-[10px] font-bold tracking-widest text-background/30">05</span>
+                    <span class="font-display text-4xl font-bold uppercase tracking-tighter leading-none transition-transform duration-300 group-active:translate-x-1">Manifesto</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="px-8 pb-10 pt-6 shrink-0 flex flex-col gap-5">
+            <div class="menu-meta flex gap-6 text-[11px] uppercase tracking-widest font-bold text-background/60">
+                <a href="mailto:hub9962@gmail.com" class="hover:text-background transition-colors">Email</a>
+                <a href="https://github.com/ragespider" target="_blank" rel="noopener" class="hover:text-background transition-colors">Github</a>
+                <a href="https://facebook.com/SazidSaysAnything" target="_blank" rel="noopener" class="hover:text-background transition-colors">Facebook</a>
+            </div>
+            <span class="menu-meta text-[11px] uppercase tracking-widest font-bold text-background/35">© <span class="js-year">2026</span> Sazidur Rahman</span>
         </div>
     </div>
 
-    <main>
-        <!-- Fixed Task 4: Reduced mobile height to min-h-[75vh] to close huge gap -->
-        <section class="min-h-[75vh] md:min-h-screen flex flex-col justify-center px-6 md:px-10 lg:px-20 pt-32 md:pt-32 pb-8 md:pb-16">
+    <main id="main-content">
+        <!-- Hero -->
+        <section id="hero" class="md:min-h-screen flex flex-col justify-center px-6 md:px-10 lg:px-20 pt-32 md:pt-32 pb-8 md:pb-16">
             <div class="max-w-7xl mx-auto w-full relative">
-                
+
                 <div class="mb-6 md:mb-10 text-xs md:text-sm uppercase tracking-widest font-bold text-ink/50 gs-reveal">
                     Chapter 01
                 </div>
 
-                <!-- Fixed Task 1: Indentation for 'Studio' on mobile -->
                 <h1 class="font-display font-black text-[12vw] md:text-[10vw] leading-[0.85] tracking-tighter text-ink uppercase -ml-2 mb-10 md:mb-12">
                     <div class="line-mask"><span class="block gs-title translate-y-[110%]">The</span></div>
                     <div class="line-mask"><span class="block gs-title translate-y-[110%] indent-[12vw] md:indent-[10vw]">Studio</span></div>
                 </h1>
 
-                <!-- Fixed Task 2: Description text restructured for mobile into a card-style layout -->
                 <div class="flex flex-col md:grid md:grid-cols-12 gap-8 md:gap-12 md:items-end">
                     <div class="md:col-span-6 text-lg md:text-3xl font-medium leading-snug gs-reveal text-ink order-1">
                         Animation, cinema, games, and sequential art. Where narratives take form and worlds are built.
                     </div>
-                    
-                    <!-- Mobile Card Wrap for the secondary text, returns to flat on PC -->
                     <div class="md:col-span-4 md:col-start-9 text-xs md:text-sm leading-relaxed gs-reveal text-ink/70 order-2 bg-surface/60 md:bg-transparent p-6 md:p-0 rounded-2xl md:rounded-none border border-ink/5 md:border-none shadow-sm md:shadow-none">
-                        This is the creative core. Unbound by medium, focused entirely on the execution of stories. Currently in the concept and drafting phases of interactive applications, games, and literature.
+                        This is the creative core. Unbound by medium, focused entirely on the execution of stories. Currently in the concept, drafting, and development phases of interactive applications, games, and literature.
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <!-- Fixed Task 4: Reduced top padding py-20 to pt-12 pb-20 on mobile -->
+        <!-- Interactive Concepts -->
         <section class="pt-12 pb-20 md:py-20 px-6 md:px-10 lg:px-20">
             <div class="max-w-7xl mx-auto">
                 <div class="flex justify-between items-end mb-10 md:mb-16 editorial-border pt-6 gs-fade">
                     <h2 class="font-display text-2xl md:text-4xl font-bold uppercase tracking-tight">Interactive Concepts</h2>
-                    <span class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-ink/50 text-right">Digital & Tabletop</span>
+                    <span class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-ink/50 text-right">Digital &amp; Tabletop</span>
                 </div>
 
-                <!-- Fixed Task 5: Adjusted gaps and added mobile card wrappers (bg-surface/40) to make it look non-basic -->
                 <div class="flex flex-col gap-10 md:gap-24">
-                    
+
+                    <!-- Featured: Timerr. (In Development) -->
+                    <div class="gs-fade bg-ink text-background rounded-3xl md:rounded-[2rem] p-6 md:p-12 border border-ink shadow-xl md:shadow-2xl">
+                        <div class="flex flex-col md:flex-row md:items-start gap-6 md:gap-10">
+                            <div class="relative w-16 h-16 md:w-24 md:h-24 rounded-2xl bg-background overflow-hidden border border-background/20 shrink-0 flex items-center justify-center">
+                                <span class="absolute inset-0 flex items-center justify-center font-display font-black text-ink text-xl md:text-3xl" aria-hidden="true">T.</span>
+                                <img src="images/timerr_logo.png" onerror="this.style.display='none'" alt="Timerr Logo" loading="lazy" decoding="async" class="relative w-full h-full object-contain p-2 md:p-3">
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-3 md:gap-4 mb-4 md:mb-5">
+                                    <span class="inline-flex items-center gap-1.5 text-[10px] md:text-xs uppercase tracking-widest font-bold bg-background text-ink px-3 py-1 rounded-full">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-ink animate-pulse" aria-hidden="true"></span>
+                                        In Development
+                                    </span>
+                                    <span class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-background/50">2026</span>
+                                </div>
+                                <h3 class="font-display text-4xl md:text-6xl font-black tracking-tighter mb-2">Timerr.</h3>
+                                <p class="text-xs md:text-sm uppercase tracking-widest font-bold text-background/60 mb-4 md:mb-6">Focus-First Study Tools · EdTech</p>
+                                <p class="text-sm md:text-lg leading-relaxed text-background/80 max-w-3xl">
+                                    Study tools that respect your focus: four timer modes, an honest analytics dashboard, planners, syllabus tracking, and exam countdowns. Built for students who need to sit down and actually work. No noise, no ads; your data stays on your device, with optional cloud sync only if you want it.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 border-t border-background/15 mt-8 md:mt-10 pt-8 md:pt-10">
+                            <div>
+                                <span class="font-display text-3xl md:text-5xl font-black tracking-tighter block">04</span>
+                                <span class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-background/50 mt-1 block">Timer Modes</span>
+                            </div>
+                            <div>
+                                <span class="font-display text-3xl md:text-5xl font-black tracking-tighter block">00</span>
+                                <span class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-background/50 mt-1 block">Ads. Ever.</span>
+                            </div>
+                            <div>
+                                <span class="font-display text-3xl md:text-5xl font-black tracking-tighter block">100%</span>
+                                <span class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-background/50 mt-1 block">Local-First Data</span>
+                            </div>
+                            <div>
+                                <span class="font-display text-3xl md:text-5xl font-black tracking-tighter block">01</span>
+                                <span class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-background/50 mt-1 block">Developer</span>
+                            </div>
+                        </div>
+
+                        <p class="mt-8 md:mt-10 pt-6 md:pt-8 border-t border-background/15 text-xs md:text-sm leading-relaxed text-background/60 max-w-3xl">
+                            Free now, honest about what might change: the basics stay free, your data stays yours, and there will never be ads. Some pages are still being built right now. That is the arrangement.
+                        </p>
+                    </div>
+
                     <!-- Concept: Shobdo -->
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 gs-fade bg-surface/40 md:bg-transparent p-6 md:p-0 rounded-3xl md:rounded-none border border-ink/5 md:border-none">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 gs-fade md:editorial-border md:pt-16 bg-surface/40 md:bg-transparent p-6 md:p-0 rounded-3xl md:rounded-none border border-ink/5 md:border-none">
                         <div class="md:col-span-4 flex flex-col items-start">
                             <span class="text-[10px] uppercase tracking-widest font-bold border border-ink/20 bg-background/50 md:bg-transparent px-3 py-1 rounded-full mb-6 text-ink/80">Concept Phase</span>
-                            
-                            <div class="w-24 h-24 md:w-48 md:h-48 rounded-2xl md:rounded-[2rem] overflow-hidden border border-ink/10 shadow-xl md:shadow-2xl flex items-center justify-center bg-white p-1">
-                                <img src="images/shobdo_logo.png" onerror="this.onerror=null; this.src='https://placehold.co/400x400/e8e8e3/1a1a1a?text=Shobdo';" alt="Shobdo Logo" class="w-full h-full object-cover rounded-xl md:rounded-[1.75rem]">
+                            <div class="relative w-24 h-24 md:w-48 md:h-48 rounded-2xl md:rounded-[2rem] overflow-hidden border border-ink/10 shadow-xl md:shadow-2xl flex items-center justify-center bg-white p-1">
+                                <span class="absolute inset-0 flex items-center justify-center font-bangla font-bold text-ink text-3xl md:text-6xl" aria-hidden="true">শ</span>
+                                <img src="images/shobdo_logo.png" onerror="this.style.display='none'" alt="Shobdo Logo" loading="lazy" decoding="async" class="relative w-full h-full object-cover rounded-xl md:rounded-[1.75rem]">
                             </div>
                         </div>
                         <div class="md:col-span-8 mt-2 md:mt-0">
                             <h3 class="font-display text-3xl md:text-6xl font-bold tracking-tight mb-2">
-                                <span class="font-bangla">শব্দ</span> 
+                                <span class="font-bangla">শব্দ</span>
                                 <span class="text-ink/40 font-body text-xl md:text-4xl font-normal tracking-normal align-middle ml-2">(Shobdo)</span>
                             </h3>
                             <p class="text-xs md:text-sm uppercase tracking-widest font-bold text-ink/60 mb-4 md:mb-6">Linguistic Application</p>
@@ -180,49 +321,73 @@
                         <div class="md:col-span-4">
                             <span class="text-[10px] uppercase tracking-widest font-bold border border-ink/20 bg-background/50 md:bg-transparent px-3 py-1 rounded-full mb-6 inline-block text-ink/80">Concept Phase</span>
                             <h3 class="font-display text-3xl md:text-6xl font-bold tracking-tight mb-2">
-                                <span class="font-bangla">কই সিরিজ</span> 
+                                <span class="font-bangla">কই সিরিজ</span>
                             </h3>
                             <p class="text-ink/40 font-body text-base md:text-xl mb-4 md:mb-6">(Koi Series)</p>
                             <p class="text-sm md:text-base leading-relaxed text-ink/80 pr-4">
-                                A multi-faceted digital ecosystem mapping modern exploration, dining, and commerce across Bangladesh.
+                                A multi-faceted digital ecosystem mapping modern exploration, dining, and commerce across Bangladesh. One question, <span class="font-bangla font-medium">কই?</span>, asked three ways.
                             </p>
                         </div>
-                        <div class="md:col-span-8">
-                            <!-- Mobile layout optimization for sub-cards -->
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 h-full mt-6 md:mt-0">
-                                <div class="bg-background/80 md:bg-surface/50 border border-ink/10 p-5 md:p-6 rounded-2xl flex flex-col justify-between h-auto md:h-full min-h-[140px] md:min-h-0">
-                                    <div>
-                                        <h4 class="font-bangla font-bold text-xl md:text-2xl mb-1">কই যাবেন</h4>
-                                        <p class="font-display text-xs md:text-sm text-ink/60 font-medium mb-4">Koi Jaben</p>
-                                    </div>
-                                    <p class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-ink">Travel & Exploration</p>
+                        <div class="md:col-span-8 mt-6 md:mt-0">
+                            <!-- The Koi Index: a ledger, not cards -->
+                            <div class="border border-ink/15 rounded-2xl md:rounded-3xl overflow-hidden bg-background/60 md:bg-transparent">
+                                <div class="flex justify-between items-center bg-ink text-background px-5 md:px-6 py-3 md:py-4">
+                                    <span class="text-[10px] md:text-xs uppercase tracking-widest font-bold">The Koi Index</span>
+                                    <span class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-background/60">One question, three directions</span>
                                 </div>
-                                <div class="bg-background/80 md:bg-surface/50 border border-ink/10 p-5 md:p-6 rounded-2xl flex flex-col justify-between h-auto md:h-full min-h-[140px] md:min-h-0">
-                                    <div>
-                                        <h4 class="font-bangla font-bold text-xl md:text-2xl mb-1">কই খাবেন</h4>
-                                        <p class="font-display text-xs md:text-sm text-ink/60 font-medium mb-4">Koi Khaben</p>
+                                <div class="flex flex-col">
+                                    <div class="grid grid-cols-12 gap-x-3 gap-y-1 md:gap-4 items-center px-5 md:px-6 py-4 md:py-5 border-b border-ink/10 transition-colors duration-300 hover:bg-ink/5">
+                                        <span class="col-span-2 md:col-span-1 text-[10px] md:text-xs font-bold tracking-widest text-ink/40">01</span>
+                                        <div class="col-span-10 md:col-span-6">
+                                            <h4 class="font-bangla font-bold text-xl md:text-2xl leading-tight">কই যাবেন</h4>
+                                            <p class="font-display text-xs md:text-sm text-ink/60 font-medium">Koi Jaben</p>
+                                        </div>
+                                        <span class="col-span-10 col-start-3 md:col-span-5 md:col-start-auto text-[10px] md:text-xs uppercase tracking-widest font-bold text-ink/70 md:text-right">Travel &amp; Exploration</span>
                                     </div>
-                                    <p class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-ink">Food & Dining</p>
-                                </div>
-                                <div class="bg-background/80 md:bg-surface/50 border border-ink/10 p-5 md:p-6 rounded-2xl flex flex-col justify-between h-auto md:h-full min-h-[140px] md:min-h-0">
-                                    <div>
-                                        <h4 class="font-bangla font-bold text-xl md:text-2xl mb-1">কি কিনবেন</h4>
-                                        <p class="font-display text-xs md:text-sm text-ink/60 font-medium mb-4">Ki Kinben</p>
+                                    <div class="grid grid-cols-12 gap-x-3 gap-y-1 md:gap-4 items-center px-5 md:px-6 py-4 md:py-5 border-b border-ink/10 transition-colors duration-300 hover:bg-ink/5">
+                                        <span class="col-span-2 md:col-span-1 text-[10px] md:text-xs font-bold tracking-widest text-ink/40">02</span>
+                                        <div class="col-span-10 md:col-span-6">
+                                            <h4 class="font-bangla font-bold text-xl md:text-2xl leading-tight">কই খাবেন</h4>
+                                            <p class="font-display text-xs md:text-sm text-ink/60 font-medium">Koi Khaben</p>
+                                        </div>
+                                        <span class="col-span-10 col-start-3 md:col-span-5 md:col-start-auto text-[10px] md:text-xs uppercase tracking-widest font-bold text-ink/70 md:text-right">Food &amp; Dining</span>
                                     </div>
-                                    <p class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-ink">Commerce & Lifestyle</p>
+                                    <div class="grid grid-cols-12 gap-x-3 gap-y-1 md:gap-4 items-center px-5 md:px-6 py-4 md:py-5 transition-colors duration-300 hover:bg-ink/5">
+                                        <span class="col-span-2 md:col-span-1 text-[10px] md:text-xs font-bold tracking-widest text-ink/40">03</span>
+                                        <div class="col-span-10 md:col-span-6">
+                                            <h4 class="font-bangla font-bold text-xl md:text-2xl leading-tight">কি কিনবেন</h4>
+                                            <p class="font-display text-xs md:text-sm text-ink/60 font-medium">Ki Kinben</p>
+                                        </div>
+                                        <span class="col-span-10 col-start-3 md:col-span-5 md:col-start-auto text-[10px] md:text-xs uppercase tracking-widest font-bold text-ink/70 md:text-right">Commerce &amp; Lifestyle</span>
+                                    </div>
                                 </div>
+                                <div class="px-5 md:px-6 py-3 border-t border-ink/10 text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-ink/40">One ecosystem · Three entry points</div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Concept: She Ke -->
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 gs-fade md:editorial-border md:pt-16 bg-surface/40 md:bg-transparent p-6 md:p-0 rounded-3xl md:rounded-none border border-ink/5 md:border-none">
-                        <div class="md:col-span-4">
-                            <span class="text-[10px] uppercase tracking-widest font-bold border border-ink/20 bg-background/50 md:bg-transparent px-3 py-1 rounded-full mb-4 md:mb-6 inline-block text-ink/80">Concept Phase</span>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 gs-fade md:editorial-border md:pt-16 bg-surface/40 md:bg-transparent p-6 md:p-0 rounded-3xl md:rounded-none border border-ink/5 md:border-none">
+                        <div class="md:col-span-4 flex flex-col items-start">
+                            <span class="text-[10px] uppercase tracking-widest font-bold border border-ink/20 bg-background/50 md:bg-transparent px-3 py-1 rounded-full mb-6 text-ink/80">Concept Phase</span>
+                            <!-- Deduction board mark: nine faces, one answer -->
+                            <div class="w-24 h-24 md:w-48 md:h-48 rounded-2xl md:rounded-[2rem] border border-ink/10 shadow-xl md:shadow-2xl bg-background p-3 md:p-6" aria-hidden="true">
+                                <div class="grid grid-cols-3 gap-1.5 md:gap-2 w-full h-full">
+                                    <div class="rounded-md md:rounded-lg border border-ink/10 bg-surface/60"></div>
+                                    <div class="rounded-md md:rounded-lg border border-ink/10 bg-surface/60"></div>
+                                    <div class="rounded-md md:rounded-lg border border-ink/10 bg-surface/60"></div>
+                                    <div class="rounded-md md:rounded-lg border border-ink/10 bg-surface/60"></div>
+                                    <div class="rounded-md md:rounded-lg bg-ink flex items-center justify-center text-background font-display font-bold text-sm md:text-2xl">?</div>
+                                    <div class="rounded-md md:rounded-lg border border-ink/10 bg-surface/60"></div>
+                                    <div class="rounded-md md:rounded-lg border border-ink/10 bg-surface/60"></div>
+                                    <div class="rounded-md md:rounded-lg border border-ink/10 bg-surface/60"></div>
+                                    <div class="rounded-md md:rounded-lg border border-ink/10 bg-surface/60"></div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="md:col-span-8">
+                        <div class="md:col-span-8 mt-2 md:mt-0">
                             <h3 class="font-display text-3xl md:text-6xl font-bold tracking-tight mb-2">
-                                <span class="font-bangla">সে কে?</span> 
+                                <span class="font-bangla">সে কে?</span>
                                 <span class="text-ink/40 font-body text-xl md:text-4xl font-normal tracking-normal align-middle ml-2">(She Ke?)</span>
                             </h3>
                             <p class="text-xs md:text-sm uppercase tracking-widest font-bold text-ink/60 mb-4 md:mb-6">Interactive Game Series</p>
@@ -233,11 +398,21 @@
                     </div>
 
                     <!-- Concept: TCG -->
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 gs-fade md:editorial-border md:pt-16 bg-surface/40 md:bg-transparent p-6 md:p-0 rounded-3xl md:rounded-none border border-ink/5 md:border-none">
-                        <div class="md:col-span-4">
-                            <span class="text-[10px] uppercase tracking-widest font-bold border border-ink/20 bg-background/50 md:bg-transparent px-3 py-1 rounded-full mb-4 md:mb-6 inline-block text-ink/80">Concept Phase</span>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 gs-fade md:editorial-border md:pt-16 bg-surface/40 md:bg-transparent p-6 md:p-0 rounded-3xl md:rounded-none border border-ink/5 md:border-none">
+                        <div class="md:col-span-4 flex flex-col items-start">
+                            <span class="text-[10px] uppercase tracking-widest font-bold border border-ink/20 bg-background/50 md:bg-transparent px-3 py-1 rounded-full mb-6 text-ink/80">Concept Phase</span>
+                            <!-- Card fan mark: the system, drawn in CSS -->
+                            <div class="relative w-24 h-24 md:w-48 md:h-48 rounded-2xl md:rounded-[2rem] border border-ink/10 shadow-xl md:shadow-2xl bg-background overflow-hidden flex items-center justify-center" aria-hidden="true">
+                                <div class="absolute w-10 h-14 md:w-20 md:h-28 rounded-lg md:rounded-xl border border-ink/20 bg-surface shadow-md -rotate-12 -translate-x-3 md:-translate-x-7"></div>
+                                <div class="absolute w-10 h-14 md:w-20 md:h-28 rounded-lg md:rounded-xl border border-ink/20 bg-surface shadow-md rotate-12 translate-x-3 md:translate-x-7"></div>
+                                <div class="absolute z-10 w-10 h-14 md:w-20 md:h-28 rounded-lg md:rounded-xl border border-ink/40 bg-background shadow-lg flex flex-col justify-between p-1.5 md:p-2.5">
+                                    <span class="text-[7px] md:text-[10px] font-bold tracking-widest text-ink/60">01</span>
+                                    <span class="text-center text-base md:text-3xl text-ink leading-none">&#9670;</span>
+                                    <span class="text-[7px] md:text-[10px] font-bold tracking-widest text-ink/60 text-right rotate-180">01</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="md:col-span-8">
+                        <div class="md:col-span-8 mt-2 md:mt-0">
                             <h3 class="font-display text-3xl md:text-6xl font-bold tracking-tight mb-2">TCG System</h3>
                             <p class="text-xs md:text-sm uppercase tracking-widest font-bold text-ink/60 mb-4 md:mb-6">Tabletop Game Design</p>
                             <p class="text-sm md:text-lg leading-relaxed text-ink/80 max-w-2xl">
@@ -250,7 +425,7 @@
             </div>
         </section>
 
-        <!-- Gallery: Manuscripts -->
+        <!-- Manuscripts: table-of-contents ledger -->
         <section class="py-16 md:py-20 px-6 md:px-10 lg:px-20 bg-surface">
             <div class="max-w-7xl mx-auto">
                 <div class="flex justify-between items-end mb-10 md:mb-16 md:editorial-border md:border-ink/20 md:pt-6 gs-fade border-t border-ink/10 pt-4">
@@ -258,158 +433,335 @@
                     <span class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-ink/50 text-right">In Progress</span>
                 </div>
 
-                <!-- Fixed Task 5: Adjusted gaps and padding on mobile -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12">
-                    
-                    <!-- Book 1: Death 8 -->
-                    <div class="bg-background p-6 md:p-12 rounded-[1.5rem] md:rounded-3xl border border-ink/5 gs-fade shadow-sm md:shadow-none">
-                        <div class="flex justify-between items-start mb-8 md:mb-12">
-                            <span class="text-[10px] uppercase tracking-widest font-bold border border-ink/20 bg-surface/30 md:bg-transparent px-3 py-1 rounded-full text-ink/80">Drafting</span>
-                            <svg class="w-5 h-5 md:w-6 md:h-6 text-ink/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                        </div>
-                        <h3 class="font-display text-3xl md:text-5xl font-bold tracking-tight mb-3 md:mb-4">Death 8</h3>
-                        <p class="text-[10px] md:text-sm uppercase tracking-widest font-bold text-ink/60 mb-4 md:mb-6">Novel Series • 8 Parts</p>
-                        <p class="text-sm md:text-base leading-relaxed text-ink/80">
-                            A psychological horror and sci-fi thriller series. The narrative centers around a lethal "Dream Server" (System V.9) where subjects must navigate a deadly neural map of 8 interconnected rooms—facing physics traps, logic puzzles, and profound psychological trauma to survive until dawn.
-                        </p>
-                    </div>
+                <div class="border-t border-ink/10">
 
-                    <!-- Book 2: Oshomapto 101 -->
-                    <div class="bg-background p-6 md:p-12 rounded-[1.5rem] md:rounded-3xl border border-ink/5 gs-fade shadow-sm md:shadow-none">
-                        <div class="flex justify-between items-start mb-8 md:mb-12">
-                            <span class="text-[10px] uppercase tracking-widest font-bold border border-ink/20 bg-surface/30 md:bg-transparent px-3 py-1 rounded-full text-ink/80">Drafting</span>
-                            <svg class="w-5 h-5 md:w-6 md:h-6 text-ink/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <!-- MS.01 : Death 8 -->
+                    <article class="gs-fade py-8 md:py-10 border-b border-ink/10 transition-colors duration-300 hover:bg-background/50">
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-2 md:gap-x-6">
+                            <span class="text-[10px] md:text-xs font-bold tracking-widest text-ink/40 shrink-0">MS·01</span>
+                            <h3 class="font-display text-2xl md:text-4xl font-bold tracking-tight leading-tight min-w-0">Death 8</h3>
+                            <span class="hidden sm:block flex-1 min-w-8 self-center border-b-2 border-dotted border-ink/25" aria-hidden="true"></span>
+                            <span class="text-[10px] uppercase tracking-widest font-bold border border-ink/20 bg-background/60 md:bg-transparent px-3 py-1 rounded-full text-ink/80 shrink-0">Drafting</span>
                         </div>
-                        <h3 class="font-display text-3xl md:text-5xl font-bold tracking-tight mb-3 md:mb-4">
-                            <span class="font-bangla">অসমাপ্ত ১০১</span>
-                        </h3>
-                        <p class="text-[10px] md:text-sm uppercase tracking-widest font-bold text-ink/60 mb-4 md:mb-6">Oshomapto 101 • Anthology</p>
-                        <p class="text-sm md:text-base leading-relaxed text-ink/80">
-                            A curated anthology compiling original thoughts. It is an exploration of mixed literary formats, weaving together unfinalized poems and short stories into a cohesive collection.
-                        </p>
-                    </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 mt-3 md:mt-5">
+                            <p class="md:col-span-4 text-[10px] md:text-sm uppercase tracking-widest font-bold text-ink/60">Novel Series • 8 Parts</p>
+                            <p class="md:col-span-8 text-sm md:text-base leading-relaxed text-ink/80 max-w-3xl">
+                                A psychological horror and sci-fi thriller series. The narrative centers around a lethal "Dream Server" (System V.9) where subjects must navigate a deadly neural map of 8 interconnected rooms, facing physics traps, logic puzzles, and profound psychological trauma to survive until dawn.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- MS.02 : Oshomapto 101 -->
+                    <article class="gs-fade py-8 md:py-10 border-b border-ink/10 transition-colors duration-300 hover:bg-background/50">
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-2 md:gap-x-6">
+                            <span class="text-[10px] md:text-xs font-bold tracking-widest text-ink/40 shrink-0">MS·02</span>
+                            <h3 class="font-display text-2xl md:text-4xl font-bold tracking-tight leading-tight min-w-0"><span class="font-bangla">অসমাপ্ত ১০১</span></h3>
+                            <span class="hidden sm:block flex-1 min-w-8 self-center border-b-2 border-dotted border-ink/25" aria-hidden="true"></span>
+                            <span class="text-[10px] uppercase tracking-widest font-bold border border-ink/20 bg-background/60 md:bg-transparent px-3 py-1 rounded-full text-ink/80 shrink-0">Drafting</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 mt-3 md:mt-5">
+                            <p class="md:col-span-4 text-[10px] md:text-sm uppercase tracking-widest font-bold text-ink/60">Oshomapto 101 • Anthology</p>
+                            <p class="md:col-span-8 text-sm md:text-base leading-relaxed text-ink/80 max-w-3xl">
+                                A curated anthology compiling original thoughts. It is an exploration of mixed literary formats, weaving together unfinalized poems and short stories into a cohesive collection.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- MS.03 : Desh, Deshantor, Bidesh, Porodesh -->
+                    <article class="gs-fade py-8 md:py-10 border-b border-ink/10 transition-colors duration-300 hover:bg-background/50">
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-2 md:gap-x-6">
+                            <span class="text-[10px] md:text-xs font-bold tracking-widest text-ink/40 shrink-0">MS·03</span>
+                            <h3 class="font-display text-2xl md:text-4xl font-bold tracking-tight leading-tight min-w-0"><span class="font-bangla">দেশ, দেশান্তর, বিদেশ, পরদেশ</span></h3>
+                            <span class="hidden sm:block flex-1 min-w-8 self-center border-b-2 border-dotted border-ink/25" aria-hidden="true"></span>
+                            <span class="text-[10px] uppercase tracking-widest font-bold border border-ink/20 bg-background/60 md:bg-transparent px-3 py-1 rounded-full text-ink/80 shrink-0">Drafting</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 mt-3 md:mt-5">
+                            <p class="md:col-span-4 text-[10px] md:text-sm uppercase tracking-widest font-bold text-ink/60">Desh, Deshantor, Bidesh, Porodesh • Novel</p>
+                            <p class="md:col-span-8 text-sm md:text-base leading-relaxed text-ink/80 max-w-3xl">
+                                A novel grounded in lived experience. Many true events and real journeys woven into one fictional narrative, tracing homeland, departure, foreign soil, and the places that never quite become your own.
+                            </p>
+                        </div>
+                    </article>
 
                 </div>
             </div>
         </section>
 
         <!-- The Horizon -->
-        <!-- Fixed Task 5: Decreased mobile padding, updated pill sizing -->
         <section class="py-16 md:py-32 px-6 md:px-10 lg:px-20">
-            <div class="max-w-7xl mx-auto text-center">
-                <div class="mb-10 md:mb-12 gs-fade">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-10 md:mb-16 text-center gs-fade">
                     <h2 class="font-display text-xs md:text-sm font-bold uppercase tracking-widest text-ink/50 mb-3 md:mb-4">The Horizon</h2>
-                    <p class="text-lg md:text-3xl font-medium leading-snug md:leading-tight max-w-3xl mx-auto px-4 md:px-0">Mediums currently being explored and plotted for future execution.</p>
+                    <p class="text-lg md:text-3xl font-medium leading-snug md:leading-tight max-w-3xl mx-auto px-4 md:px-0">The list of mediums keeps growing. The direction doesn't.</p>
                 </div>
 
-                <div class="flex flex-wrap justify-center gap-3 md:gap-6 gs-fade">
-                    <span class="px-4 py-2 md:px-6 md:py-3 border border-ink/20 rounded-full text-sm md:text-xl font-display font-bold uppercase tracking-tight text-ink/70 bg-surface/30 md:bg-transparent">Animation</span>
-                    <span class="px-4 py-2 md:px-6 md:py-3 border border-ink/20 rounded-full text-sm md:text-xl font-display font-bold uppercase tracking-tight text-ink/70 bg-surface/30 md:bg-transparent">Cinema</span>
-                    <span class="px-4 py-2 md:px-6 md:py-3 border border-ink/20 rounded-full text-sm md:text-xl font-display font-bold uppercase tracking-tight text-ink/70 bg-surface/30 md:bg-transparent">Comic Creation</span>
+                <div class="max-w-4xl mx-auto gs-fade border-t border-ink/10">
+                    <div class="grid grid-cols-12 gap-x-3 gap-y-1 md:gap-6 items-baseline py-5 md:py-6 border-b border-ink/10">
+                        <span class="col-span-2 md:col-span-1 text-[10px] md:text-xs font-bold tracking-widest text-ink/40">01</span>
+                        <h3 class="col-span-10 md:col-span-5 font-display text-xl md:text-2xl font-bold uppercase tracking-tight">Platforms &amp; Apps</h3>
+                        <p class="col-span-10 col-start-3 md:col-span-6 md:col-start-auto text-xs md:text-sm font-medium text-ink/60 md:text-right">Websites, web apps, desktop &amp; mobile platforms</p>
+                    </div>
+                    <div class="grid grid-cols-12 gap-x-3 gap-y-1 md:gap-6 items-baseline py-5 md:py-6 border-b border-ink/10">
+                        <span class="col-span-2 md:col-span-1 text-[10px] md:text-xs font-bold tracking-widest text-ink/40">02</span>
+                        <h3 class="col-span-10 md:col-span-5 font-display text-xl md:text-2xl font-bold uppercase tracking-tight">Games &amp; Play</h3>
+                        <p class="col-span-10 col-start-3 md:col-span-6 md:col-start-auto text-xs md:text-sm font-medium text-ink/60 md:text-right">Digital, tabletop, and physical game design</p>
+                    </div>
+                    <div class="grid grid-cols-12 gap-x-3 gap-y-1 md:gap-6 items-baseline py-5 md:py-6 border-b border-ink/10">
+                        <span class="col-span-2 md:col-span-1 text-[10px] md:text-xs font-bold tracking-widest text-ink/40">03</span>
+                        <h3 class="col-span-10 md:col-span-5 font-display text-xl md:text-2xl font-bold uppercase tracking-tight">Cinema &amp; Motion</h3>
+                        <p class="col-span-10 col-start-3 md:col-span-6 md:col-start-auto text-xs md:text-sm font-medium text-ink/60 md:text-right">Film, animation, and sequential art</p>
+                    </div>
+                    <div class="grid grid-cols-12 gap-x-3 gap-y-1 md:gap-6 items-baseline py-5 md:py-6 border-b border-ink/10">
+                        <span class="col-span-2 md:col-span-1 text-[10px] md:text-xs font-bold tracking-widest text-ink/40">04</span>
+                        <h3 class="col-span-10 md:col-span-5 font-display text-xl md:text-2xl font-bold uppercase tracking-tight">Education &amp; EdTech</h3>
+                        <p class="col-span-10 col-start-3 md:col-span-6 md:col-start-auto text-xs md:text-sm font-medium text-ink/60 md:text-right">Learning tools and study systems</p>
+                    </div>
+                    <p class="pt-5 md:pt-6 text-xs md:text-sm font-medium text-ink/50 text-center">…and whatever else the story asks for.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Fixed Task 5: Mobile specific footer layout identical to updated index.html -->
-        <footer class="pt-16 pb-12 md:py-32 px-6 md:px-10 lg:px-20 bg-surface md:bg-transparent border-t border-ink/10 md:border-t md:border-ink/10 mt-10 md:mt-0 relative">
+        <!-- Footer -->
+        <footer class="pt-16 pb-12 md:py-32 px-6 md:px-10 lg:px-20 bg-surface md:bg-transparent border-t border-ink/10 mt-10 md:mt-0 relative">
             <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-10 md:gap-12">
-                
+
                 <div class="w-full md:w-auto">
-                    <!-- Adjusted mobile text sizing and spacing -->
                     <h2 class="font-display text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 md:mb-4 text-ink">Bring concepts<br>to life.</h2>
                     <p class="text-sm font-medium text-ink/70 max-w-sm mb-6 md:mb-8">Seeking investments and creative collaborations to turn these blueprints into actual products.</p>
-                    
-                    <!-- Added a full-width bottom border purely for mobile aesthetics -->
-                    <a href="mailto:hub9962@gmail.com" class="text-lg md:text-lg font-medium hover-underline inline-block w-full md:w-auto border-b border-ink/10 md:border-none pb-6 md:pb-0 cursor-pointer">hub9962@gmail.com</a>
+
+                    <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-5 border-b border-ink/10 md:border-none pb-6 md:pb-0 w-full md:w-auto">
+                        <a href="mailto:hub9962@gmail.com" class="text-lg font-medium hover-underline cursor-pointer">hub9962@gmail.com</a>
+                        <button id="copy-email" class="self-start md:self-auto text-[10px] uppercase tracking-widest font-bold text-ink/50 hover:text-ink border border-ink/15 hover:border-ink/40 rounded-full px-4 py-2 transition-colors cursor-pointer" aria-label="Copy email address to clipboard">Copy</button>
+                        <span id="copy-live" class="sr-only" aria-live="polite"></span>
+                    </div>
                 </div>
-                
-                <!-- On mobile, links turn into a grid format, on PC they stack nicely -->
+
                 <div class="w-full md:w-auto grid grid-cols-2 md:flex md:flex-col gap-6 md:gap-4 text-xs font-bold uppercase tracking-widest text-ink/60 md:text-ink/50 text-left md:text-right pt-2 md:pt-0">
-                    <a href="https://github.com/ragespider" target="_blank" class="hover:text-ink transition-colors cursor-pointer">Github</a>
-                    <a href="https://facebook.com/SazidSaysAnything" target="_blank" class="hover:text-ink transition-colors cursor-pointer">Facebook</a>
-                    <!-- Copyright spans two columns on mobile -->
-                    <span class="col-span-2 md:col-span-1 mt-6 md:mt-8 pt-6 border-t border-ink/10 md:border-none md:pt-0 text-ink/40 md:text-ink/50">© 2026 Sazidur Rahman</span>
+                    <a href="https://github.com/ragespider" target="_blank" rel="noopener" class="hover:text-ink transition-colors cursor-pointer">Github</a>
+                    <a href="https://facebook.com/SazidSaysAnything" target="_blank" rel="noopener" class="hover:text-ink transition-colors cursor-pointer">Facebook</a>
+                    <span class="col-span-2 md:col-span-1 mt-6 md:mt-8 pt-6 border-t border-ink/10 md:border-none md:pt-0 text-ink/40 md:text-ink/50">© <span class="js-year">2026</span> Sazidur Rahman</span>
                 </div>
 
             </div>
         </footer>
     </main>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
     <script>
-        // Smooth Scrolling setup
-        const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
-            direction: 'vertical',
-            gestureDirection: 'vertical',
-            smooth: true,
-            mouseMultiplier: 1,
-            smoothTouch: false,
-            touchMultiplier: 2,
+    (function () {
+        'use strict';
+
+        var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+
+        // Auto-updating copyright year
+        document.querySelectorAll('.js-year').forEach(function (el) {
+            el.textContent = new Date().getFullYear();
         });
 
-        function raf(time) {
-            lenis.raf(time);
-            requestAnimationFrame(raf);
+        if (hasGsap) {
+            gsap.registerPlugin(ScrollTrigger);
+            // Stop mobile address-bar show/hide from re-triggering layout refreshes
+            ScrollTrigger.config({ ignoreMobileResize: true });
         }
-        requestAnimationFrame(raf);
 
-        // Mobile Menu Logic (Fixed Task 3)
-        const mobileMenu = document.getElementById('mobile-menu');
-        const openMenuBtn = document.getElementById('open-menu');
-        const closeMenuBtn = document.getElementById('close-menu');
+        // ---- Smooth scrolling: Lenis driven by GSAP's ticker (single synced loop) ----
+        var lenis = null;
+        if (typeof window.Lenis !== 'undefined' && !prefersReduced) {
+            lenis = new Lenis({
+                duration: 1.15,
+                easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+                smooth: true,
+                smoothTouch: false, // native touch scrolling stays buttery on mobile
+                touchMultiplier: 2
+            });
+            if (hasGsap) {
+                lenis.on('scroll', ScrollTrigger.update);
+                gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+                gsap.ticker.lagSmoothing(0);
+            } else {
+                var raf = function (time) { lenis.raf(time); requestAnimationFrame(raf); };
+                requestAnimationFrame(raf);
+            }
+        }
 
-        openMenuBtn.addEventListener('click', () => {
-            mobileMenu.style.transform = 'translateY(0)';
-            lenis.stop(); // Pause scrolling while menu is open
+        // ---- Nav: compact frosted bar on scroll ----
+        var nav = document.getElementById('site-nav');
+        var onScroll = function () { nav.classList.toggle('nav-scrolled', window.scrollY > 24); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // ---- Desktop: sliding underline indicator ----
+        var linksWrap = document.getElementById('nav-links');
+        var indicator = document.getElementById('nav-indicator');
+        var activeLink = linksWrap ? linksWrap.querySelector('[data-active]') : null;
+
+        function moveIndicator(link, animate) {
+            if (!link || !indicator) return;
+            if (animate === false) indicator.style.transition = 'none';
+            indicator.style.width = link.offsetWidth + 'px';
+            indicator.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+            if (animate === false) {
+                void indicator.offsetHeight; // flush so the next move animates
+                indicator.style.transition = '';
+            }
+        }
+        if (linksWrap && indicator) {
+            linksWrap.querySelectorAll('.nav-link').forEach(function (link) {
+                link.addEventListener('mouseenter', function () { moveIndicator(link); });
+                link.addEventListener('focus', function () { moveIndicator(link); });
+            });
+            linksWrap.addEventListener('mouseleave', function () { moveIndicator(activeLink); });
+            moveIndicator(activeLink, false);
+            window.addEventListener('resize', function () { moveIndicator(activeLink, false); });
+        }
+
+        // ---- Mobile menu ----
+        var menu = document.getElementById('mobile-menu');
+        var openBtn = document.getElementById('open-menu');
+        var closeBtn = document.getElementById('close-menu');
+        var mainEl = document.getElementById('main-content');
+        var menuLinks = menu.querySelectorAll('.mobile-link');
+        var menuOpen = false;
+        var menuTl = null;
+
+        function setMenuState(open) {
+            menu.setAttribute('aria-hidden', String(!open));
+            openBtn.setAttribute('aria-expanded', String(open));
+            document.documentElement.classList.toggle('menu-open', open);
+            if (mainEl) mainEl.toggleAttribute('inert', open);
+            nav.toggleAttribute('inert', open);
+        }
+        function hideMenu() { menu.style.visibility = 'hidden'; }
+
+        if (hasGsap) {
+            gsap.set(menu, { yPercent: -100 });
+            menuTl = gsap.timeline({ paused: true, onReverseComplete: hideMenu })
+                .fromTo(menu, { yPercent: -100 }, { yPercent: 0, duration: 0.65, ease: 'power4.inOut' }, 0)
+                .fromTo(menuLinks, { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.055, ease: 'power3.out' }, 0.18)
+                .fromTo('.menu-meta', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08, ease: 'power2.out' }, 0.42);
+        } else {
+            // CDN-failure fallback: menu still works with a plain CSS slide
+            menu.style.transition = 'transform 0.5s cubic-bezier(0.86, 0, 0.07, 1)';
+            menu.style.transform = 'translateY(-100%)';
+        }
+
+        function openMenu() {
+            if (menuOpen) return;
+            menuOpen = true;
+            setMenuState(true);
+            if (lenis) lenis.stop();
+            menu.style.visibility = 'visible';
+            if (menuTl) {
+                if (prefersReduced) menuTl.progress(1);
+                else menuTl.timeScale(1).play();
+            } else {
+                menu.style.transform = 'translateY(0)';
+            }
+            var first = menu.querySelector('.mobile-link');
+            if (first) first.focus({ preventScroll: true });
+        }
+
+        function closeMenu(instant) {
+            if (!menuOpen) return;
+            menuOpen = false;
+            setMenuState(false);
+            if (lenis) lenis.start();
+            if (menuTl) {
+                if (instant || prefersReduced) { menuTl.pause().progress(0); hideMenu(); }
+                else menuTl.timeScale(1.6).reverse();
+            } else {
+                menu.style.transform = 'translateY(-100%)';
+                hideMenu();
+            }
+            openBtn.focus({ preventScroll: true });
+        }
+
+        openBtn.addEventListener('click', openMenu);
+        closeBtn.addEventListener('click', function () { closeMenu(); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && menuOpen) closeMenu();
+        });
+        menuLinks.forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                if (link.hasAttribute('data-active')) e.preventDefault(); // already on this page
+                closeMenu(true);
+            });
+        });
+        // Reset cleanly if the viewport grows to desktop, or on back/forward cache restore
+        window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) {
+            if (e.matches) closeMenu(true);
+        });
+        window.addEventListener('pageshow', function (e) {
+            if (e.persisted) closeMenu(true);
         });
 
-        closeMenuBtn.addEventListener('click', () => {
-            mobileMenu.style.transform = 'translateY(-100%)';
-            lenis.start(); // Resume scrolling
-        });
+        // ---- GSAP reveals ----
+        if (hasGsap) {
+            if (prefersReduced) {
+                gsap.set('.gs-title', { y: 0 });
+                gsap.set('.gs-reveal, .gs-fade', { opacity: 1, y: 0 });
+            } else {
+                gsap.timeline()
+                    .to('.gs-title', { y: 0, duration: 1.2, stagger: 0.15, ease: 'power4.out', delay: 0.2 })
+                    .fromTo('.gs-reveal', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: 'power2.out' }, '-=0.8');
 
-        // GSAP Animations
-        gsap.registerPlugin(ScrollTrigger);
+                gsap.utils.toArray('.gs-fade').forEach(function (elem) {
+                    gsap.fromTo(elem, { y: 30, opacity: 0 }, {
+                        y: 0, opacity: 1, duration: 1, ease: 'power3.out',
+                        scrollTrigger: { trigger: elem, start: 'top 85%', once: true }
+                    });
+                });
+            }
+            // Fonts swap in late and shift layout; re-measure once they are ready
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function () {
+                    ScrollTrigger.refresh();
+                    moveIndicator(activeLink, false);
+                });
+            }
+        } else {
+            document.querySelectorAll('.gs-title').forEach(function (el) {
+                el.classList.remove('translate-y-[110%]');
+            });
+        }
 
-        // Hero Sequence
-        const tl = gsap.timeline();
-        
-        tl.to(".gs-title", {
-            y: 0,
-            duration: 1.2,
-            stagger: 0.15,
-            ease: "power4.out",
-            delay: 0.2
-        })
-        .fromTo(".gs-reveal", {
-            opacity: 0,
-            y: 20
-        }, {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            stagger: 0.1,
-            ease: "power2.out"
-        }, "-=0.8");
-
-        // Scroll Fade for all sections
-        gsap.utils.toArray('.gs-fade').forEach((elem) => {
-            gsap.fromTo(elem, 
-                { y: 30, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 1,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: elem,
-                        start: "top 85%",
-                        toggleActions: "play none none reverse"
-                    }
+        // ---- Copy email ----
+        var copyBtn = document.getElementById('copy-email');
+        var copyLive = document.getElementById('copy-live');
+        if (copyBtn) {
+            var email = 'hub9962@gmail.com';
+            var copyTimer;
+            copyBtn.addEventListener('click', function () {
+                var done = function (ok) {
+                    copyBtn.textContent = ok ? 'Copied \u2713' : 'Copy failed';
+                    if (copyLive) copyLive.textContent = ok ? 'Email address copied to clipboard' : 'Copy failed';
+                    clearTimeout(copyTimer);
+                    copyTimer = setTimeout(function () {
+                        copyBtn.textContent = 'Copy';
+                        if (copyLive) copyLive.textContent = '';
+                    }, 1800);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(false); });
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = email;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    var ok = false;
+                    try { ok = document.execCommand('copy'); } catch (err) {}
+                    ta.remove();
+                    done(ok);
                 }
-            );
-        });
+            });
+        }
+    })();
     </script>
 </body>
 </html>
